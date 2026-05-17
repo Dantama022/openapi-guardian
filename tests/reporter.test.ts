@@ -90,7 +90,9 @@ describe('json-reporter', () => {
     const report = buildReport('https://example.com', makeCrawlResult(), findings, 500);
     const json = generateJsonReport(report);
 
-    expect(() => JSON.parse(json)).not.toThrow();
+    expect(() => {
+      JSON.parse(json);
+    }).not.toThrow();
     const parsed = JSON.parse(json) as typeof report;
     expect(parsed.meta.targetUrl).toBe('https://example.com');
     expect(parsed.findings.length).toBe(2);

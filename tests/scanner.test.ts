@@ -1,4 +1,8 @@
-import { detectEndpointsFromUrls, buildProbeEndpoints, deduplicateEndpoints } from '../src/scanner/endpoint-detector';
+import {
+  detectEndpointsFromUrls,
+  buildProbeEndpoints,
+  deduplicateEndpoints,
+} from '../src/scanner/endpoint-detector';
 import { classifyRisk } from '../src/scanner/risk-classifier';
 import type { AuthCheckResult } from '../src/scanner/auth-checker';
 import type { DetectedEndpoint } from '../src/scanner/endpoint-detector';
@@ -27,10 +31,7 @@ describe('endpoint-detector', () => {
     });
 
     it('should deduplicate urls', () => {
-      const urls = [
-        'https://example.com/api/users',
-        'https://example.com/api/users',
-      ];
+      const urls = ['https://example.com/api/users', 'https://example.com/api/users'];
       const results = detectEndpointsFromUrls(urls, 'https://example.com');
       expect(results.length).toBe(1);
     });

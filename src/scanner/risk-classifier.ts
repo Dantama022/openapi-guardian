@@ -26,8 +26,7 @@ const CATEGORY_BASE_SCORES: Record<EndpointCategory, number> = {
 };
 
 export function classifyRisk(authResult: AuthCheckResult): RiskScore {
-  const { authStatus, endpoint, hasWwwAuthenticate, hasContentSecurityPolicy, status } =
-    authResult;
+  const { authStatus, endpoint, hasWwwAuthenticate, hasContentSecurityPolicy, status } = authResult;
   const reasons: string[] = [];
   let score = CATEGORY_BASE_SCORES[endpoint.category] ?? 10;
 

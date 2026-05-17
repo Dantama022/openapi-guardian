@@ -10,8 +10,7 @@ export interface CrawlResult {
   rawHtml: string;
 }
 
-const JS_URL_PATTERN =
-  /(?:["'`])(\/[a-zA-Z0-9/_\-%.?=&#]+)(?:["'`])/g;
+const JS_URL_PATTERN = /(?:["'`])(\/[a-zA-Z0-9/_\-%.?=&#]+)(?:["'`])/g;
 
 const COMMON_JS_FILES = [
   '/main.js',
@@ -48,10 +47,9 @@ export async function crawlUrl(targetUrl: string): Promise<CrawlResult> {
   logger.debug(`Found ${jsFileUrls.length} JS files to scan`);
 
   // Also probe common JS bundle locations
-  const probeUrls = [
-    ...jsFileUrls,
-    ...COMMON_JS_FILES.map((p) => normalizeUrl(baseUrl, p)),
-  ].filter((v, i, a) => a.indexOf(v) === i);
+  const probeUrls = [...jsFileUrls, ...COMMON_JS_FILES.map((p) => normalizeUrl(baseUrl, p))].filter(
+    (v, i, a) => a.indexOf(v) === i,
+  );
 
   const jsPromises = probeUrls.map((jsUrl) => fetchJsLinks(jsUrl, baseUrl));
   const jsResults = await Promise.allSettled(jsPromises);

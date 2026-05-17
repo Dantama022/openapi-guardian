@@ -28,7 +28,11 @@ export function printCliReport(report: ScanReport): void {
 
 function printHeader(report: ScanReport): void {
   console.log('\n' + chalk.bold.cyan('╔═══════════════════════════════════════════════════╗'));
-  console.log(chalk.bold.cyan('║') + chalk.bold.white('       🛡️  OpenAPI Guardian — Scan Report       ') + chalk.bold.cyan('║'));
+  console.log(
+    chalk.bold.cyan('║') +
+      chalk.bold.white('       🛡️  OpenAPI Guardian — Scan Report       ') +
+      chalk.bold.cyan('║'),
+  );
   console.log(chalk.bold.cyan('╚═══════════════════════════════════════════════════╝'));
   console.log(chalk.gray(`  Target  : ${chalk.white(report.meta.targetUrl)}`));
   console.log(chalk.gray(`  Scanned : ${chalk.white(report.meta.scannedAt)}`));
@@ -47,11 +51,21 @@ function printSummaryBox(report: ScanReport): void {
   console.log(`  Unreachable   : ${chalk.gray(summary.unreachable)}`);
   console.log('');
   console.log(chalk.bold.white('─── Risk Distribution ──────────────────────────────'));
-  console.log(`  ${RISK_ICONS.critical} Critical : ${RISK_COLORS.critical(String(summary.byCriticality.critical))}`);
-  console.log(`  ${RISK_ICONS.high} High     : ${RISK_COLORS.high(String(summary.byCriticality.high))}`);
-  console.log(`  ${RISK_ICONS.medium} Medium   : ${RISK_COLORS.medium(String(summary.byCriticality.medium))}`);
-  console.log(`  ${RISK_ICONS.low} Low      : ${RISK_COLORS.low(String(summary.byCriticality.low))}`);
-  console.log(`  ${RISK_ICONS.info} Info     : ${RISK_COLORS.info(String(summary.byCriticality.info))}`);
+  console.log(
+    `  ${RISK_ICONS.critical} Critical : ${RISK_COLORS.critical(String(summary.byCriticality.critical))}`,
+  );
+  console.log(
+    `  ${RISK_ICONS.high} High     : ${RISK_COLORS.high(String(summary.byCriticality.high))}`,
+  );
+  console.log(
+    `  ${RISK_ICONS.medium} Medium   : ${RISK_COLORS.medium(String(summary.byCriticality.medium))}`,
+  );
+  console.log(
+    `  ${RISK_ICONS.low} Low      : ${RISK_COLORS.low(String(summary.byCriticality.low))}`,
+  );
+  console.log(
+    `  ${RISK_ICONS.info} Info     : ${RISK_COLORS.info(String(summary.byCriticality.info))}`,
+  );
   console.log('');
 }
 
@@ -119,19 +133,23 @@ function printFooter(report: ScanReport): void {
   const hasHigh = report.summary.byCriticality.high > 0;
 
   if (hasCritical) {
-    console.log(chalk.bgRed.white.bold('  ⚠  CRITICAL vulnerabilities found. Immediate action required!  '));
+    console.log(
+      chalk.bgRed.white.bold('  ⚠  CRITICAL vulnerabilities found. Immediate action required!  '),
+    );
   } else if (hasHigh) {
-    console.log(chalk.red.bold('  ⚠  High severity issues detected. Review and remediate promptly.'));
+    console.log(
+      chalk.red.bold('  ⚠  High severity issues detected. Review and remediate promptly.'),
+    );
   } else if (report.summary.accessible > 0) {
-    console.log(chalk.yellow('  ⚠  Some endpoints accessible without authentication. Review findings.'));
+    console.log(
+      chalk.yellow('  ⚠  Some endpoints accessible without authentication. Review findings.'),
+    );
   } else {
     console.log(chalk.green('  ✅  Scan complete. No critical or high severity issues found.'));
   }
 
   console.log('');
-  console.log(
-    chalk.gray(`  Full report available as JSON. Run with --output flag to save.\n`),
-  );
+  console.log(chalk.gray(`  Full report available as JSON. Run with --output flag to save.\n`));
 }
 
 function truncate(str: string, maxLen: number): string {

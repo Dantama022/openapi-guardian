@@ -26,4 +26,12 @@ module.exports = {
     '@typescript-eslint/prefer-optional-chain': 'error',
     'no-console': 'warn',
   },
+  overrides: [
+    {
+      files: ['src/cli/**/*.ts', 'src/reporters/**/*.ts'],
+      rules: {
+        'no-console': 'off',
+      },
+    },
+  ],
 };

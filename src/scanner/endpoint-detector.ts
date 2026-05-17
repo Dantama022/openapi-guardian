@@ -83,10 +83,7 @@ const PROBE_PATHS = [
   '/oauth/token',
 ];
 
-export function detectEndpointsFromUrls(
-  urls: string[],
-  _baseUrl: string,
-): DetectedEndpoint[] {
+export function detectEndpointsFromUrls(urls: string[], _baseUrl: string): DetectedEndpoint[] {
   const detected: DetectedEndpoint[] = [];
   const seen = new Set<string>();
 

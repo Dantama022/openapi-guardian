@@ -27,9 +27,7 @@ const SERVER_ERROR_STATUSES = new Set([500, 502, 503, 504]);
 
 const BODY_SNIPPET_MAX = 200;
 
-export async function checkEndpointAuth(
-  endpoint: DetectedEndpoint,
-): Promise<AuthCheckResult> {
+export async function checkEndpointAuth(endpoint: DetectedEndpoint): Promise<AuthCheckResult> {
   logger.debug(`Checking auth for ${endpoint.url}`);
 
   const response = await httpGet(endpoint.url);
@@ -57,10 +55,7 @@ export async function checkEndpointsAuth(
   return results;
 }
 
-function buildAuthResult(
-  endpoint: DetectedEndpoint,
-  response: HttpResponse,
-): AuthCheckResult {
+function buildAuthResult(endpoint: DetectedEndpoint, response: HttpResponse): AuthCheckResult {
   const hasWwwAuthenticate = 'www-authenticate' in response.headers;
   const hasXFrameOptions = 'x-frame-options' in response.headers;
   const hasContentSecurityPolicy = 'content-security-policy' in response.headers;
